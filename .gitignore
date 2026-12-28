@@ -2,9 +2,8 @@
 .ipynb_checkpoints/
 __pycache__/
 cache/
-16.ipynb
-15.ipynb
-17.ipynb
+*.ipynb
+!pobieranie_danych.ipynb
 site-no-exact-loaction.html
 DataTable.py
 archive/

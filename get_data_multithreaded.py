@@ -8,19 +8,22 @@ import concurrent.futures
 import threading # Potrzebne do obsługi tqdm w wątkach
 import os as os
 import json
+import time
+import random
 
-# Zmienna globalna do przechowywania wyników, chroniona blokadą
-# W tym przypadku nie jest to konieczne, jeśli zbieramy wyniki z Future,
-# ale dobrze jest pamiętać o synchronizacji przy modyfikacji wspólnych zasobów.
-# all_data_lock = threading.Lock() # Możesz tego użyć, jeśli dodajesz do globalnego słownika wewnątrz wątku
+USER_AGENTS = [
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4.1 Safari/605.1.15",
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+    "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:125.0) Gecko/20100101 Firefox/125.0",
+    "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+]
 
 def fetch_and_parse_offer(oferta_path):
     url = "https://www.otodom.pl" + str(oferta_path)
     headers = {
-        "User-Agent": (
-            "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-            "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-        ),
+        "User-Agent": random.choice(USER_AGENTS),
         "Accept-Language": "pl-PL,pl;q=0.9",
     }
 
@@ -122,6 +125,7 @@ def fetch_and_parse_offer(oferta_path):
 
     except requests.exceptions.RequestException as e:
         print(f"Błąd połączenia dla {url}: {e}")
+        time.sleep(5)
     except json.JSONDecodeError as e:
         print(f"Błąd parsowania JSON dla {url}: {e}")
     except Exception as e:

@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from get_data_mulithreaded import get_data_multithreaded
+from get_data_multithreaded import get_data_multithreaded
 from get_offers import get_offers
 from upload_to_drive import upload_file
 
